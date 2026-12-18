@@ -1,14 +1,15 @@
 # Laravel QR Demo
 
-This directory contains the Laravel 8 application used for the hackathon QR identity demonstration.
+This directory contains the Laravel application used for the QR identity demonstration.
 
 ## Requirements
 
-- PHP 7.3+
+- PHP 8.2+
 - Composer
 - Laravel-compatible PHP extensions
+- GD extension
 
-## Setup
+## Local setup
 
 ```bash
 composer install
@@ -18,5 +19,3 @@ php artisan serve
 ```
 
 Open `http://127.0.0.1:8000`.
-
-Configure database variables in `.env` only if a database-backed feature is added. The current demo does not include migrations.

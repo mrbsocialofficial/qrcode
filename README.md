@@ -13,16 +13,15 @@ A Laravel demo from MyHackathon 2020 that reads QR identity data and automatical
 
 ## Demo
 
-The original `demo` directory contains a Laravel 8 application.
+The `demo` directory contains a Laravel 12 application.
 
 ## Run locally
 
 ### Requirements
 
-- PHP 7.3 or newer within Laravel 8 compatibility
+- PHP 8.2 or newer
 - Composer
-- PHP extensions required by Laravel
-- MySQL (optional; no migrations are currently included)
+- PHP GD extension (required for PNG QR generation)
 
 ### Setup
 
@@ -35,6 +34,20 @@ php artisan serve
 ```
 
 Open `http://127.0.0.1:8000` in a browser.
+
+## Deploy to Vercel
+
+The demo is stateless and does not require MySQL.
+
+1. Import this repository in Vercel and leave the framework preset as **Other**.
+2. In Vercel project settings, add these environment variables:
+   - `APP_ENV=production`
+   - `APP_KEY=<a Laravel application key>`
+   - `APP_DEBUG=false`
+   - `SESSION_DRIVER=cookie`
+   - `CACHE_DRIVER=array`
+3. Generate an application key with `php artisan key:generate --show` from the `demo` directory.
+4. Deploy. The repository's `vercel.json` installs Composer dependencies and routes requests to the Laravel app.
 
 ## Example demo data
 
