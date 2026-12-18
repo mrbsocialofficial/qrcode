@@ -1,36 +1,22 @@
-# My Hackathon KL 2020
-## A solution for the PRIHATIN THEMES No. 4 
+# Laravel QR Demo
 
+This directory contains the Laravel 8 application used for the hackathon QR identity demonstration.
 
-Our solution is based on the QR Code where the information is encrypted and users just need to scan the QR code. It will populate the input form automatically.
-Thus it solve the disrepancies and the need for the users to entered manually.
+## Requirements
 
-The dencrypted data as follow:
-```
-{
-   "nama":"adis nabawi",
-   "ic":910112111234,
-   "alamat":"Kampung Siput, Dimana mana, 06000 Jitra, Kedah",
-   "status":"warganegara",
-   "agama":"islam",
-   "jantina":"lelaki"
-}
-```
+- PHP 7.3+
+- Composer
+- Laravel-compatible PHP extensions
 
-Encryption that we use are
-```
-AES-256-CBC
-MD5
+## Setup
+
+```bash
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan serve
 ```
 
-#### Please check the live demo
+Open `http://127.0.0.1:8000`.
 
-#### To try out
-```
-1. Download the demo folder
-2. composer install
-3. cp .env.sample .env
-4. php artisan key:generate
-5. php artisan migrate
-
-```
+Configure database variables in `.env` only if a database-backed feature is added. The current demo does not include migrations.

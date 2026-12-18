@@ -1,51 +1,64 @@
-# My Hackathon KL 2020
-## A solution for the PRIHATIN THEMES No. 4 - QR Identity
+# My Hackathon KL 2020 - QR Identity
 
+A Laravel demo from MyHackathon 2020 that reads QR identity data and automatically fills a web form.
 
-Our solution is based on the QR Code where the information is encrypted and users just need to scan the QR code. It will populate the input form automatically.
-Thus it solve the disrepancies and the need for the users to entered manually.
+## Features
 
-The dencrypted data as follow:
+- QR code generation
+- Browser-based QR scanning
+- Automatic form population
+- AES-256-CBC and MD5-based demo data handling
+
+> This is a historical hackathon demo. The encryption and identity-handling approach should not be used for production identity or personal-data systems.
+
+## Demo
+
+The original `demo` directory contains a Laravel 8 application.
+
+## Run locally
+
+### Requirements
+
+- PHP 7.3 or newer within Laravel 8 compatibility
+- Composer
+- PHP extensions required by Laravel
+- MySQL (optional; no migrations are currently included)
+
+### Setup
+
+```bash
+cd demo
+composer install
+cp .env.example .env
+php artisan key:generate
+php artisan serve
 ```
+
+Open `http://127.0.0.1:8000` in a browser.
+
+## Example demo data
+
+```json
 {
-   "nama":"adis nabawi",
-   "ic":910112111234,
-   "alamat":"Kampung Siput, Dimana mana, 06000 Jitra, Kedah",
-   "status":"warganegara",
-   "agama":"islam",
-   "jantina":"lelaki"
+  "nama": "adis nabawi",
+  "ic": "910112111234",
+  "alamat": "Kampung Siput, Dimana mana, 06000 Jitra, Kedah",
+  "status": "warganegara",
+  "agama": "islam",
+  "jantina": "lelaki"
 }
 ```
 
-Encryption that we use are
-```
-AES-256-CBC
-MD5
-```
+## Repository files
 
-#### Live demo
-To check the live demo you can go to this link: <a href="https://hackathonkl20.adisazizan.xyz/">Live Demo</a>
+- `demo/` - Laravel QR scanner and form demo
+- `qr-image.png` - sample QR image
+- `qr_identity.pdf` - presentation slides
 
-<img src="https://hackathonkl20.adisazizan.xyz/result.gif">
+## Future work
 
+A secure production implementation would use a dedicated mobile identity application, established encryption standards, explicit consent, and verified identity-provider APIs rather than local demo encryption.
 
-#### To try out
-```
-1. Download the demo folder
-2. composer install
-3. cp .env.sample .env
-4. php artisan key:generate
-5. php artisan migrate
+## License
 
-```
-
-#### Presentation slide
-For the presentation slide please download here <a href="https://github.com/adisnabawi/MyHackathonKL2020/raw/main/qr_identity.pdf" target="_blank"> Presentation Slide </a>
-
-#### QR Image
-You can use QR image below to try in <a href="https://hackathonkl20.adisazizan.xyz/form">form auto-fill</a> <br /> <br />
-<img src="https://raw.githubusercontent.com/adisnabawi/MyHackathonKL2020/main/qr-image.png" />
-
-#### Future Works
-By using an application installed in users phone to generated QR Code with unique identification for more secure and flexibility. 
-The implements of blockchain also needed. Will work on this in the future. 
+See [LICENSE](LICENSE).
