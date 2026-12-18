@@ -35,27 +35,19 @@ php artisan serve
 
 Open `http://127.0.0.1:8000` in a browser.
 
-## Deploy to Vercel
+## Deploy to Vercel from GitHub
 
 The demo is stateless and does not require MySQL.
 
-1. Import this repository in Vercel and leave the framework preset as **Other**.
-2. In Vercel project settings, add these environment variables:
+1. Import this repository from the Vercel dashboard and leave the framework preset as **Other**. Authorize Vercel to access this GitHub repository when prompted.
+2. In the Vercel project settings, add these environment variables:
    - `APP_ENV=production`
    - `APP_KEY=<a Laravel application key>`
    - `APP_DEBUG=false`
    - `SESSION_DRIVER=cookie`
-   - `CACHE_DRIVER=array`
-3. Generate an application key with `php artisan key:generate --show` from the `demo` directory.
-4. Deploy. The repository's `vercel.json` installs Composer dependencies and routes requests to the Laravel app.
-
-Alternatively, use GitHub Actions:
-
-1. In the Vercel project, link this GitHub repository.
-2. Add `VERCEL_TOKEN` as a repository Actions secret.
-3. Add `VERCEL_ORG_ID` and `VERCEL_PROJECT_ID` as repository Actions secrets.
-4. Add `APP_KEY`, `APP_ENV=production`, `APP_DEBUG=false`, `SESSION_DRIVER=cookie`, and `CACHE_STORE=array` as Vercel production environment variables.
-5. Push to `main` or run **Deploy to Vercel** from the repository's Actions tab.
+   - `CACHE_STORE=array`
+3. Generate the application key with `php artisan key:generate --show` from the `demo` directory.
+4. Deploy. Vercel will build this repository and deploy future pushes to `main` automatically.
 
 ## Example demo data
 
